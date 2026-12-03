@@ -9,7 +9,7 @@ scripts and captions to the top of that file and drop anything older than three 
 
 Format: week of | channel | kind | source | distinctive phrase or topic
 
-last-batch-run: 2026-11-26
+last-batch-run: 2026-12-03
 seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs added Nov 26).
 
 ## Lines
@@ -85,3 +85,22 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-11-30 | email parents Mon Nov 30 | topic | one mom; Kaelah | "What do moms wish he knew before labor?" (button: workbook Chapter 1 PDF)
 2026-11-30 | email birth workers Mon Nov 30 | topic | Gloria; bulk page | "What do you hand the husband at intake?" (bulk offer)
 2026-11-30 | IG talking head Mon Nov 30 | quote | Kaelah (Birth Mother survey) | "this was something that I didn't communicate clearly with him"
+2026-12-07 | IG carousel C1 Mon Dec 7 | topic | Noah; Monday post | "Past her due date? Here's his job while you wait" (family texts, rest, checks)
+2026-12-07 | IG carousel C2 Tue Dec 8 | topic | workbook transfer plan page | "The page you hope you never use" (transfer plan)
+2026-12-07 | IG carousel C3 Wed Dec 9 | topic | Noah; Wednesday post | "Who's at your home birth? She decides."
+2026-12-07 | IG carousel C3 | quote | Mary Beth (doula and midwife) | "no one else can take their place"
+2026-12-07 | IG carousel C4 Thu Dec 10 | topic | partner handout; bulk page | "One free page for the dad in the corner" (handout, $15 pair)
+2026-12-07 | IG carousel C5 Fri Dec 11 | topic | Noah; Friday post | "He becomes a dad before the baby comes"
+2026-12-07 | IG carousel C5 | quote | Mahika 00:23:26 | "birth as a spiritual event for a dad"
+2026-12-07 | IG carousel C6 Sat Dec 12 | topic | workbook who's-on-call page | "The list he'll want at 2 a.m."
+2026-12-07 | IG carousel C7 Sun Dec 13 | topic | Kristen Nagle; Noah | "She wants a home birth. He isn't on board yet."
+2026-12-07 | IG carousel C7 | quote | Kristen Nagle 00:14:44 | "my husband wasn't on board, so ended up in the hospital"
+2026-12-07 | IG talking head Mon Dec 7 | hook | Noah (tub wouldn't fill at Amani's birth) | "What does a husband do when the baby's overdue?"
+2026-12-07 | IG talking head Wed Dec 9 | hook | Noah | "She decides who's at the birth. He tells everybody."
+2026-12-07 | IG talking head Fri Dec 11 | hook | Noah's own story (About page) | "At our first hospital birth, I was helpless and clueless"
+2026-12-07 | IG talking head Sun Dec 13 | hook | Noah's own story (Amani Rose, About page) | "Our youngest was born in a warm tub in our bedroom" (book CTA)
+2026-12-07 | IG B-roll reel Tue Dec 8 | hook | Noah; ocean-noah-walking-01 | "Past her due date? Give him her phone."
+2026-12-07 | IG B-roll reel Sat Dec 12 | hook | Noah; city-noah-stairs-01 | "Labor starts. Who gets a text?" (WORKBOOK)
+2026-12-07 | IG Story Mon/Wed/Fri | topic | blog posts | overdue; who's at the birth; becoming a dad
+2026-12-07 | email parents Mon Dec 7 | topic | Lauralee (Birth Mother survey, paraphrase); Monday post | "What does he do when the baby's late?" (button: blog post)
+2026-12-07 | email birth workers Mon Dec 7 | topic | Topic Bank 5; partner handout; bulk page | "What does the dad take home from your consult?" (P.S. bulk pair)
