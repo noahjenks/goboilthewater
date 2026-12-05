@@ -8,7 +8,7 @@ name: Render carousels and schedule them in HighLevel
 on:
   push:
     branches: [main]
-    paths: ["_social/carousels/*.json"]
+    paths: ["_social/carousels/*.json", "_scripts/gbtw_ghl_schedule.py"]
   workflow_dispatch:
     inputs:
       week:
@@ -35,6 +35,10 @@ jobs:
             echo "_social/carousels/${{ github.event.inputs.week }}.json" > weeks.txt
           else
             git diff --name-only --diff-filter=AM "${{ github.event.before }}" "${{ github.sha }}" -- '_social/carousels/*.json' | grep -E '/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$' > weeks.txt || true
+          fi
+          # If only the scheduler script changed, retry the newest week file. Already-scheduled and past carousels are skipped.
+          if [ ! -s weeks.txt ]; then
+            ls _social/carousels/[0-9]*.json | grep -E '/[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$' | sort | tail -1 > weeks.txt
           fi
           cat weeks.txt
       - uses: actions/setup-node@v4

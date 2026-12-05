@@ -42,6 +42,58 @@ def call(method, path, token, body=None):
         sys.exit(f"HighLevel API {method} {path} failed: HTTP {e.code}\n{e.read().decode(errors='replace')}")
 
 
+def try_call(method, path, token, body=None):
+    """Like call(), but returns (status, json) instead of exiting, so the caller can try another option."""
+    req = urllib.request.Request(
+        API + path, method=method,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Authorization": f"Bearer {token}", "Version": VERSION,
+                 "Accept": "application/json", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raw = e.read().decode(errors="replace")
+        try:
+            return e.code, json.loads(raw)
+        except ValueError:
+            return e.code, {"raw": raw}
+
+
+def user_candidates(token, loc, ig_account):
+    """HighLevel wants a userId on every post. Use GHL_USER_ID if set; otherwise find it, best guess first."""
+    seen, out = set(), []
+
+    def add(v, why):
+        if isinstance(v, str) and v.strip() and v not in seen:
+            seen.add(v)
+            out.append((v, why))
+
+    add(os.environ.get("GHL_USER_ID", "").strip(), "GHL_USER_ID setting")
+    # 1. the connected Instagram account often records who connected it
+    status, res = try_call("GET", f"/social-media-posting/{loc}/accounts", token)
+    accounts = ((res.get("results") or res).get("accounts") or []) if status == 200 else []
+    for a in accounts:
+        if a.get("id") == ig_account:
+            print("  Instagram account fields:", ", ".join(sorted(a.keys())))
+            for k in ("userId", "createdBy", "connectedBy", "user", "ownerId"):
+                v = a.get(k)
+                add(v.get("id") if isinstance(v, dict) else v, f"Instagram account field {k}")
+    # 2. the location's users (needs the users.readonly scope on the token)
+    status, res = try_call("GET", f"/users/?locationId={loc}", token)
+    if status == 200:
+        users = res.get("users") or []
+        print(f"  HighLevel users at this location: {len(users)}")
+        for u in users:
+            print(f"    user {u.get('id')} | {u.get('name') or u.get('firstName')} | {u.get('email')}")
+            add(u.get("id"), "location user list")
+    else:
+        print(f"  Could not list users (HTTP {status}); the token may lack users.readonly.")
+    # 3. last resort: the account id is <something>_<location>_<page>_profile, and the first part is often the user
+    add(ig_account.split("_")[0], "first part of the Instagram account id")
+    return out
+
+
 def instagram_account(token, loc):
     acct = os.environ.get("GHL_INSTAGRAM_ACCOUNT_ID", "").strip()
     if acct:
@@ -81,6 +133,7 @@ def main():
     if not todo:
         print("Connection to HighLevel OK. Nothing new to schedule.")
         return
+    users = user_candidates(token, loc, acct)
     for p, when in todo:
         body = {
             "accountIds": [acct],
@@ -90,9 +143,17 @@ def main():
             "summary": p["caption"],
             "media": [{"url": u, "type": "image/png"} for u in p["media"]],
         }
-        if os.environ.get("GHL_USER_ID", "").strip():
-            body["userId"] = os.environ["GHL_USER_ID"].strip()
-        res = call("POST", f"/social-media-posting/{loc}/posts", token, body)
+        for uid, why in users:
+            body["userId"] = uid
+            status, res = try_call("POST", f"/social-media-posting/{loc}/posts", token, body)
+            if status in (200, 201):
+                if why != "GHL_USER_ID setting":
+                    print(f"  userId {uid} accepted (from {why}). Set GHL_USER_ID to {uid} to pin it.")
+                    users = [(uid, why)]  # keep using the one that worked
+                break
+            print(f"  userId {uid} ({why}) rejected: HTTP {status} {json.dumps(res)[:300]}")
+        else:
+            sys.exit("HighLevel rejected every userId tried. Set GHL_USER_ID (HighLevel > Settings > My Staff) and rerun.")
         post = (res.get("results") or res).get("post") or res.get("results") or res
         post_id = post.get("_id") or post.get("id") or "created (no id returned)"
         record[p["id"]] = post_id
