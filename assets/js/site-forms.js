@@ -1,15 +1,12 @@
 /* Website forms (Apply to Be a Guest, Request a Listing, Bulk Orders).
    Sends answers to Noah's Google Sheet through his Apps Script web app.
+   Guests who tick the newsletter box are added to GoHighLevel through gbtw-subscribe.js.
    Any <form data-gbtw-form="guest|directory|bulk"> on a page is handled here. */
 (function () {
   'use strict';
 
   // Paste the Apps Script "Web app URL" here after deploying it.
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwjWYSQ46vDfhJdZ0aqfVWgN0XMyz-bMAOUtS73jA1rU1yZaZpz336E1GmY-ft1oClddw/exec';
-
-  // Same Mailchimp audience the Chapter 1 quiz uses. Guests who tick the newsletter box are added automatically.
-  var MC_URL = 'https://goboilthewater.us18.list-manage.com/subscribe/post-json?u=a63f1a1d79f7d4fa5ef19eed8&id=6e871b2ba1&f_id=0095ace6f0';
-  var MC_HONEYPOT = 'b_a63f1a1d79f7d4fa5ef19eed8_6e871b2ba1';
 
   var MAX_PHOTOS = 3;
   var MAX_PHOTO_MB = 8;
@@ -25,7 +22,7 @@
     });
   }
 
-  // Pick the role value the Mailchimp welcome journey already branches on.
+  // Pick the role value the Welcome email branches on.
   function mcRole(roles) {
     roles = roles || '';
     if (/Midwife/.test(roles)) return 'Midwife';
@@ -36,21 +33,12 @@
   }
 
   function subscribe(d) {
-    var src = 'direct';
-    try { src = localStorage.getItem('gbtw_src') || 'direct'; } catch (e) {}
-    var fields = { EMAIL: d.email, FNAME: d.first_name || '', LNAME: d.last_name || '', ROLE: mcRole(d.role), SOURCE: src, OFFER: d.form === 'bulk' ? 'bulk-order' : d.form === 'directory' ? 'directory-form' : 'guest-form' };
-    var cb = 'gbtwForm_' + Date.now();
-    var url = MC_URL;
-    Object.keys(fields).forEach(function (k) { url += '&' + k + '=' + encodeURIComponent(fields[k]); });
-    url += '&' + MC_HONEYPOT + '=&c=' + cb;
-    var script = document.createElement('script');
-    window[cb] = function (r) {
-      track(r && r.result === 'success' ? 'newsletter_signup' : 'newsletter_signup_issue', { form_name: d.form });
-      try { delete window[cb]; } catch (x) { window[cb] = undefined; }
-      if (script.parentNode) script.parentNode.removeChild(script);
-    };
-    script.src = url;
-    document.body.appendChild(script);
+    if (typeof window.gbtwSubscribe !== 'function') return;
+    window.gbtwSubscribe({
+      email: d.email, firstName: d.first_name || '', role: mcRole(d.role), offer: d.form
+    }).then(function (r) {
+      track(r && r.ok ? 'newsletter_signup' : 'newsletter_signup_issue', { form_name: d.form });
+    });
   }
 
   function collect(form) {
