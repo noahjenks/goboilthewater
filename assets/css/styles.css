@@ -1192,25 +1192,23 @@
   .sf input[type=number] { width: 100%; max-width: 140px; font: inherit; font-size: 0.98rem; color: var(--charcoal); background: #fff; border: 1.5px solid var(--border); border-radius: 4px; padding: 0.7rem 0.85rem; }
   .sf input[type=number]:focus { border-color: var(--accent-light); outline: none; }
 
-  /* ===== Homepage hero edits (Dec 2026): one-line title, bigger book, quieter right side ===== */
-  .hero-v2 .hero-title { white-space: nowrap; font-size: clamp(2.2rem, 3.7vw, 3.5rem); }
+  /* ===== Homepage hero edits (Dec 2026): one-line title, bigger centered book, quieter right side ===== */
+  .hero-v2 .hero-title { white-space: nowrap; font-size: clamp(2.2rem, 3.7vw, 3.5rem); text-align: center; }
   .hero-v2 .hero-title em { display: inline; }
-  .hero-v2 .hero-title .hero-subtitle { white-space: normal; }
-  .hero-v2 .hero-book { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: end; margin-bottom: 0; }
+  .hero-v2 .hero-title .hero-subtitle { white-space: normal; text-align: center; }
+  .hero-v2 .hero-eyebrow { text-align: center; }
+  .hero-v2 .hero-book { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 2rem; margin-bottom: 0; }
+  .hero-v2 .hero-book-cover { width: 300px; }
   .hero-v2 .hero-book-cover img { box-shadow: -10px 14px 40px rgba(0,0,0,0.55); }
-  .hero-v2 .hero-book .hero-btns { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-  .hero-v2 .hero-book .hero-btns a { width: 100%; max-width: 260px; text-align: center; }
-  .hero-v2 .hero-mission-sub { font-style: normal; font-weight: 400; font-size: 1.05rem; color: #6B5A4B; }
+  .hero-v2 .hero-book .hero-btns { flex-direction: row; justify-content: center; align-items: center; }
   .hero-quiz .gq-label { display: none; }
-  .hero-v2[data-layout="centered"] .hero-book { grid-template-columns: 1fr; justify-items: center; gap: 2rem; }
-  .hero-v2[data-layout="centered"] .hero-book .hero-btns { flex-direction: row; justify-content: center; align-items: center; }
-  .hero-v2[data-layout="centered"] .hero-book .hero-btns a { width: auto; max-width: none; }
-  .hero-v2[data-layout="centered"] .hero-title, .hero-v2[data-layout="centered"] .hero-subtitle, .hero-v2[data-layout="centered"] .hero-eyebrow { text-align: center; }
-  @media (min-width: 769px) and (max-width: 1100px) { .hero-v2 .hero-book { grid-template-columns: 220px 1fr; gap: 1.5rem; } }
+  .hero-v2 .hero-right { container-type: inline-size; }
+  .hero-v2 .hero-mission { max-width: none; }
+  .hero-v2 .hero-mission-sub { font-style: normal; font-weight: 400; color: #6B5A4B; text-wrap: nowrap; font-size: min(1.05rem, calc((100cqw - 6rem) / 36)); }
   @media (max-width: 768px) {
-    .hero-v2 .hero-title { white-space: normal; font-size: 2.6rem; }
-    .hero-v2 .hero-book, .hero-v2[data-layout="centered"] .hero-book { grid-template-columns: 1fr; justify-items: center; gap: 1.75rem; padding-top: 2rem; padding-bottom: 2.5rem; }
+    .hero-v2 .hero-title { white-space: nowrap; font-size: 9.4vw; }
+    .hero-v2 .hero-book { padding-top: 2rem; padding-bottom: 2.5rem; gap: 1.75rem; }
     .hero-v2 .hero-book-cover { width: 62%; max-width: 280px; }
-    .hero-v2 .hero-book .hero-btns, .hero-v2[data-layout="centered"] .hero-book .hero-btns { flex-direction: column; align-items: stretch; width: 100%; }
-    .hero-v2 .hero-book .hero-btns a { max-width: none; width: 100%; }
+    .hero-v2 .hero-book .hero-btns { flex-direction: column; align-items: stretch; width: 100%; }
+    .hero-v2 .hero-mission-sub { text-wrap: balance; font-size: 1rem; }
   }
