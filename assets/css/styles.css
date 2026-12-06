@@ -1197,8 +1197,11 @@
   .hero-v2 .hero-title em { display: inline; }
   .hero-v2 .hero-title .hero-subtitle { white-space: normal; text-align: center; }
   .hero-v2 .hero-eyebrow { text-align: center; }
-  .hero-v2 .hero-book { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 2rem; margin-bottom: 0; }
-  .hero-v2 .hero-book-cover { width: 300px; }
+  .hero-v2 .hero-book { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 1.25rem; margin-bottom: 0; }
+  .hero-v2 .hero-left { padding-top: 2rem; padding-bottom: 1.75rem; }
+  .hero-v2 .hero-eyebrow { margin-bottom: 1rem; }
+  .hero-v2 .hero-subtitle { margin-bottom: 1.25rem; padding-top: 1rem; }
+  .hero-v2 .hero-book-cover { width: clamp(150px, calc((100vh - 355px) * 0.6245), 320px); }
   .hero-v2 .hero-book-cover img { box-shadow: -10px 14px 40px rgba(0,0,0,0.55); }
   .hero-v2 .hero-book .hero-btns { flex-direction: row; justify-content: center; align-items: center; }
   .hero-quiz .gq-label { display: none; }
@@ -1212,3 +1215,4 @@
     .hero-v2 .hero-book .hero-btns { flex-direction: column; align-items: stretch; width: 100%; }
     .hero-v2 .hero-mission-sub { text-wrap: balance; font-size: 1rem; }
   }
+  @media (min-width: 769px) and (max-width: 1320px) { .hero-v2 .hero-book .hero-btns { gap: 0.5rem; } .hero-v2 .hero-book .hero-btns a { font-size: 0.68rem; padding: 12px 11px; letter-spacing: 0.06em; } }
