@@ -1,5 +1,5 @@
 /* Free Chapter 1 quiz funnel.
-   Three taps (role, stage, focus), then first name + email to Mailchimp.
+   Three taps (role, stage, focus), then first name + email to GoHighLevel (through gbtw-subscribe.js).
    Renders inline wherever [data-gbtw-quiz] appears, and inside the #chapter-one popup. */
 (function () {
   'use strict';
@@ -7,11 +7,9 @@
   var CH1_URL = 'https://drive.google.com/file/d/1Z5TYON2190UvUadv68agDtk4LpjiutzL/view';
   var HANDOUT_URL = '/assets/downloads/go-boil-the-water-partner-handout.pdf';
   var HANDOUT_A4_URL = '/assets/downloads/go-boil-the-water-partner-handout-a4.pdf';
-  var MC_URL = 'https://goboilthewater.us18.list-manage.com/subscribe/post-json?u=a63f1a1d79f7d4fa5ef19eed8&id=6e871b2ba1&f_id=0095ace6f0';
-  var HONEYPOT = 'b_a63f1a1d79f7d4fa5ef19eed8_6e871b2ba1';
 
   /* Two free downloads share this quiz. Pick one with data-offer="workbook" on the [data-gbtw-quiz] element.
-     OFFER is sent to Mailchimp as a merge field so the welcome journey can tell them apart. */
+     The offer id is sent along so each signup is tagged with what they asked for. */
   var WORKBOOK_AMAZON = 'https://a.co/d/06ITG5lg';
   var SAMPLE_URL = '/assets/downloads/before-the-room-free-sample.pdf';
   var OFFERS = {
@@ -19,14 +17,14 @@
       label: 'Free Chapter', heading: 'Get Chapter 1 <em>free.</em>', button: 'Send me Chapter 1',
       doneHeading: 'Chapter 1 <em>is yours.</em>', open: 'Open Chapter 1', file: CH1_URL,
       doneText: 'It’s on its way to your inbox too. Open it here and save it to your phone.',
-      tag: '3055712', mcOffer: 'book-ch1', keyDone: 'gbtw_ch1_done', keyRole: 'gbtw_ch1_role',
+      keyDone: 'gbtw_ch1_done', keyRole: 'gbtw_ch1_role',
       more: 'Want the rest? <a href="https://www.amazon.com/dp/B0HLVV9SBS" target="_blank" rel="noopener">Get it on Amazon</a>, <a href="' + WORKBOOK_AMAZON + '" target="_blank" rel="noopener" data-workbook-link>grab the workbook</a>, or <a href="https://open.spotify.com/show/7cUC4ig0KA3HpG8YFI9sSd" target="_blank" rel="noopener">listen on Spotify</a>.'
     },
     workbook: {
       label: 'Free Workbook Sample', heading: 'Get the <em>Before the Room</em> sample free.', button: 'Send me the free sample',
       doneHeading: 'Your free sample <em>is ready.</em>', open: 'Open the free sample', file: SAMPLE_URL,
       doneText: 'Chapter 1 of the workbook plus the Birth Rules page from the back. Print it and do it together.',
-      tag: '', mcOffer: 'workbook-ch1', keyDone: 'gbtw_wb1_done', keyRole: 'gbtw_wb1_role',
+      keyDone: 'gbtw_wb1_done', keyRole: 'gbtw_wb1_role',
       more: 'Want all ten chapters? Get the <a href="' + WORKBOOK_AMAZON + '" target="_blank" rel="noopener" data-workbook-link>paperback on Amazon</a> or the <a href="/workbook/#full">printable PDF</a>. It sits right next to <a href="https://www.amazon.com/dp/B0HLVV9SBS" target="_blank" rel="noopener">Go Boil the Water</a>.'
     }
   };
@@ -35,6 +33,7 @@
   var KEY_ROLE = 'gbtw_ch1_role';
   var KEY_CLOSED = 'gbtw_ch1_closed';
   var KEY_SRC = 'gbtw_src';
+  var KEY_EMAIL = 'gbtw_email';
 
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -132,8 +131,18 @@
     this.step = 0;
     this.started = false;
     root.classList.add('gq');
-    if (get(this.offer.keyDone)) this.renderDone(get(this.offer.keyRole) || '', true);
-    else this.renderQuestion();
+    if (get(this.offer.keyDone)) { this.renderDone(get(this.offer.keyRole) || '', true); return; }
+    // Already signed up through the other offer on this browser? Skip the questions and just hand it over.
+    var other = OFFERS[this.offerId === 'ch1' ? 'workbook' : 'ch1'];
+    var email = get(KEY_EMAIL);
+    if (get(other.keyDone) && email) {
+      var role = get(other.keyRole) || '';
+      set(this.offer.keyDone, '1'); set(this.offer.keyRole, role);
+      if (typeof window.gbtwSubscribe === 'function') window.gbtwSubscribe({ email: email, role: role, offer: this.offerId, source: source() });
+      this.renderDone(role, true);
+      return;
+    }
+    this.renderQuestion();
   }
 
   Quiz.prototype.questions = function () { return [Q_ROLE].concat(this.path ? PATHS[this.path] : []); };
@@ -246,42 +255,28 @@
 
     var a = this.answers;
     var fields = {
-      EMAIL: email, FNAME: name,
       ROLE: a.role ? a.role.v : '',
       STAGE: a.stage ? a.stage.v : '',
       FOCUS: (a.focus || []).map(function (o) { return o.v; }).join(', '),
-      SOURCE: source(),
-      OFFER: this.offer.mcOffer
+      SOURCE: source()
     };
-    var cb = 'gbtwQuiz_' + Date.now();
-    var url = MC_URL;
-    Object.keys(fields).forEach(function (k) { url += '&' + k + '=' + encodeURIComponent(fields[k]); });
-    if (this.offer.tag) url += '&tags=' + this.offer.tag;
-    url += '&' + HONEYPOT + '=&c=' + cb;
-
-    var script = document.createElement('script');
-    var timer = setTimeout(function () { finish({ result: 'error', msg: 'timeout' }); }, 10000);
-    window[cb] = function (d) { finish(d); };
-    function finish(d) {
-      clearTimeout(timer);
-      try { delete window[cb]; } catch (x) { window[cb] = undefined; }
-      if (script.parentNode) script.parentNode.removeChild(script);
-      var msg = d && d.msg ? String(d.msg) : '';
-      if (d && (d.result === 'success' || /already subscribed/i.test(msg))) {
-        set(self.offer.keyDone, '1'); set(self.offer.keyRole, fields.ROLE);
+    function fail(d) {
+      btn.disabled = false; btn.textContent = self.offer.button;
+      err.innerHTML = 'Something went wrong on our end. Try again, or email <a href="mailto:noah@goboilthewater.com">noah@goboilthewater.com</a> and Noah will send Chapter 1 directly.';
+      err.hidden = false;
+      if (window.console) console.warn('Signup response:', d);
+    }
+    if (typeof window.gbtwSubscribe !== 'function') { fail('gbtwSubscribe missing'); return; }
+    window.gbtwSubscribe({
+      email: email, firstName: name, role: fields.ROLE, stage: fields.STAGE, focus: fields.FOCUS,
+      source: fields.SOURCE, offer: this.offerId
+    }).then(function (d) {
+      if (d && d.ok) {
+        set(self.offer.keyDone, '1'); set(self.offer.keyRole, fields.ROLE); set(KEY_EMAIL, email);
         track('generate_lead', { role: fields.ROLE, focus: fields.FOCUS, lead_source: fields.SOURCE, quiz_location: self.where, offer: self.offerId });
         self.renderDone(fields.ROLE, false);
-        return;
-      }
-      btn.disabled = false; btn.textContent = self.offer.button;
-      if (/too many/i.test(msg)) err.textContent = 'Too many tries from this email. Wait a few minutes and try again.';
-      else err.innerHTML = 'Something went wrong on our end. Try again, or email <a href="mailto:noah@goboilthewater.com">noah@goboilthewater.com</a> and Noah will send Chapter 1 directly.';
-      err.hidden = false;
-      if (window.console) console.warn('Mailchimp response:', d);
-    }
-    script.src = url;
-    script.onerror = function () { finish({ result: 'error', msg: 'network' }); };
-    document.body.appendChild(script);
+      } else fail(d);
+    });
   };
 
   Quiz.prototype.renderDone = function (role, returning) {
@@ -336,7 +331,7 @@
   var popupQuiz = null;
   function openPopup(manual) {
     if (!dialog || typeof dialog.showModal !== 'function' || dialog.open) return;
-    if (!manual && get(KEY_DONE)) return;
+    if (!manual && (get(KEY_DONE) || get('gbtw_wb1_done'))) return;
     if (!popupQuiz) popupQuiz = new Quiz(dialog.querySelector('.gq-popup-body'), 'popup');
     dialog.showModal();
     track('quiz_popup_open', { trigger: manual ? 'button' : 'auto' });
@@ -363,7 +358,7 @@
   // Automatic popup: once per visitor, after 25 seconds or halfway down the page.
   var closedAt = parseInt(get(KEY_CLOSED) || '0', 10);
   var waited = Date.now() - closedAt > 14 * 24 * 60 * 60 * 1000;
-  if (dialog && !get(KEY_DONE) && waited && document.body.dataset.autopopup === 'on') {
+  if (dialog && !get(KEY_DONE) && !get('gbtw_wb1_done') && waited && document.body.dataset.autopopup === 'on') {
     var fired = false;
     var onScroll = function () {
       var h = document.documentElement;
