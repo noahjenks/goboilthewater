@@ -1,6 +1,7 @@
 name: Publish approved blog posts
 
-# Runs hourly on weekdays from 12:17 to 22:17 UTC (6:17 AM to 4:17 PM Central in winter). GitHub's scheduled
+# Runs every 15 minutes on weekdays from 11:07 to 22:52 UTC (adds the Cloudflare cron in worker/publish-trigger.js as the reliable start)
+# Old note: ran hourly on weekdays from 12:17 to 22:17 UTC (6:17 AM to 4:17 PM Central in winter). GitHub's scheduled
 # runs are best-effort and have started 3 to 14 hours late on most weekdays since Nov 23, so one run a day
 # is not enough: whichever run starts first publishes, and the rest find everything live and do nothing.
 # Publishes every folder on blog-queue that has approved.txt and a date on or before today (Central), and is
@@ -9,7 +10,12 @@ name: Publish approved blog posts
 
 on:
   schedule:
-    - cron: "17 12-22 * * 1-5"
+    # Several offsets, because GitHub drops or delays scheduled runs. Whichever starts first publishes; the rest do nothing.
+    - cron: "7,22,37,52 11-22 * * 1-5"
+  # Any push to main or to the queue branch also publishes whatever is due. Approving a post is a push to blog-queue.
+  push:
+    branches: [main, blog-queue]
+    paths-ignore: ["_social/**", "media/**"]
   workflow_dispatch:
     inputs:
       due:
