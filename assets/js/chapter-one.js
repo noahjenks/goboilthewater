@@ -355,17 +355,17 @@
     });
   });
 
-  // Automatic popup: once per visitor, after 25 seconds or halfway down the page.
+  // Automatic popup: once per visitor, after 40 seconds or three quarters down the page.
   var closedAt = parseInt(get(KEY_CLOSED) || '0', 10);
-  var waited = Date.now() - closedAt > 14 * 24 * 60 * 60 * 1000;
+  var waited = Date.now() - closedAt > 30 * 24 * 60 * 60 * 1000;
   if (dialog && !get(KEY_DONE) && !get('gbtw_wb1_done') && waited && document.body.dataset.autopopup === 'on') {
     var fired = false;
     var onScroll = function () {
       var h = document.documentElement;
-      if ((h.scrollTop + window.innerHeight) / h.scrollHeight > 0.5) fire();
+      if ((h.scrollTop + window.innerHeight) / h.scrollHeight > 0.75) fire();
     };
     var fire = function () { if (fired) return; fired = true; openPopup(false); window.removeEventListener('scroll', onScroll); };
-    setTimeout(fire, 25000);
+    setTimeout(fire, 40000);
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 })();
