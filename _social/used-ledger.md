@@ -9,7 +9,7 @@ scripts and captions to the top of that file and drop anything older than three 
 
 Format: week of | channel | kind | source | distinctive phrase or topic
 
-last-batch-run: 2026-12-03
+last-batch-run: 2026-12-10
 seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs added Nov 26).
 
 ## Lines
@@ -104,3 +104,26 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-07 | IG Story Mon/Wed/Fri | topic | blog posts | overdue; who's at the birth; becoming a dad
 2026-12-07 | email parents Mon Dec 7 | topic | Lauralee (Birth Mother survey, paraphrase); Monday post | "What does he do when the baby's late?" (button: blog post)
 2026-12-07 | email birth workers Mon Dec 7 | topic | Topic Bank 5; partner handout; bulk page | "What does the dad take home from your consult?" (P.S. bulk pair)
+2026-12-14 | IG carousel C1 Mon Dec 14 | topic | Noah; Monday post | "She snapped at him in labor. Now what?"
+2026-12-14 | IG carousel C1 | quote | Mikayla (doula and mom, survey) | "She may be loud or yell, she may say things she doesn't normally say"
+2026-12-14 | IG carousel C1 caption | quote | Mikayla | "she's simply coping"
+2026-12-14 | IG carousel C1 | quote | Gloria (midwife) | "His presence. He doesn't need to say anything"
+2026-12-14 | IG carousel C2 Tue Dec 15 | topic | workbook Chapter 1 sample (This Week box, Together, His page) | "Ask your parents how you were born"
+2026-12-14 | IG carousel C3 Wed Dec 16 | topic | Noah; Wednesday post | "How does he trust a midwife he just met?"
+2026-12-14 | IG carousel C3 | quote | Nathan (one dad) | "Clearly I underestimated their knowledge and experience"
+2026-12-14 | IG carousel C4 Thu Dec 17 | topic | Noah; workbook Birth Rules line for family | "Someone at dinner will ask about the home birth"
+2026-12-14 | IG carousel C5 Fri Dec 18 | topic | Noah; Friday post | "How a husband says thank you to the midwife and doula"
+2026-12-14 | IG carousel C5 | quote | Nathan (one dad) | "continued checking in on us over the following days"
+2026-12-14 | IG carousel C5 | quote | Denny (one dad) | "I missed hanging out with our midwife and the team"
+2026-12-14 | IG carousel C6 Sat Dec 19 | topic | blog other-kids-during-home-birth | "Who watches the kids during a home birth?"
+2026-12-14 | IG carousel C6 | quote | Sarah (one mom, survey) | "would have preferred him to be more focused on me"
+2026-12-14 | IG carousel C7 Sun Dec 20 | topic | About page; bulk page | "The gift for the man who'll be in the room"
+2026-12-14 | IG talking head Mon Dec 14 | hook | Noah (hospital births; Mikayla one line) | "If your wife snaps at you in labor, don't answer back"
+2026-12-14 | IG talking head Wed Dec 16 | hook | Noah (first consultation; Amani night) | "How does a husband learn to trust a midwife he just met?"
+2026-12-14 | IG talking head Fri Dec 18 | hook | Noah (Amani's birth) | "Midwives and doulas, what's the best thank-you a husband ever gave you?"
+2026-12-14 | IG talking head Sun Dec 20 | hook | Noah's own story (About page) | "I became a dad three different ways, and only one taught me my job"
+2026-12-14 | IG B-roll reel Tue Dec 15 | hook | Noah; kitchen-noah-kettle-01 | "The night our tub wouldn't fill"
+2026-12-14 | IG B-roll reel Sat Dec 19 | hook | Noah; harbor-boat-sunset-02 | "Who has the kids when labor starts?"
+2026-12-14 | IG Story Mon/Wed/Fri | topic | blog posts | wife snaps in labor; trusting the midwife; thanking midwife and doula
+2026-12-14 | email parents Mon Dec 14 | topic | Mikayla, Gloria (published blog quotes); Monday post | "What do I do if she snaps at me in labor?" (button: blog post)
+2026-12-14 | email birth workers Mon Dec 14 | topic | Christmas seasonal; bulk page | "What do you give the dad on your client list?" (button: bulk page; P.S. Amazon review)
