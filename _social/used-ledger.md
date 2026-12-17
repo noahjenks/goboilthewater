@@ -9,7 +9,7 @@ scripts and captions to the top of that file and drop anything older than three 
 
 Format: week of | channel | kind | source | distinctive phrase or topic
 
-last-batch-run: 2026-12-10
+last-batch-run: 2026-12-17
 seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs added Nov 26).
 
 ## Lines
@@ -127,3 +127,24 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-14 | IG Story Mon/Wed/Fri | topic | blog posts | wife snaps in labor; trusting the midwife; thanking midwife and doula
 2026-12-14 | email parents Mon Dec 14 | topic | Mikayla, Gloria (published blog quotes); Monday post | "What do I do if she snaps at me in labor?" (button: blog post)
 2026-12-14 | email birth workers Mon Dec 14 | topic | Christmas seasonal; bulk page | "What do you give the dad on your client list?" (button: bulk page; P.S. Amazon review)
+2026-12-21 | IG carousel C1 Mon Dec 21 | topic | Noah; Monday post | "What if the baby comes on Christmas?" (midwife coverage, two numbers, family, kids, supplies)
+2026-12-21 | IG carousel C2 Tue Dec 22 | topic | blog golden-hour-after-birth; workbook | "Decide now how long before anyone gets a text" (first-hour number)
+2026-12-21 | IG carousel C2 | quote | Denny (one dad, survey) | "Our midwife and team left within two hours"
+2026-12-21 | IG carousel C3 Wed Dec 23 | topic | Noah; Wednesday post | "Who holds the camera at the birth? Not him."
+2026-12-21 | IG carousel C3 | quote | Mikayla (doula and mom, survey) | "He held my hand, squeezed my hips, pressed on my back"
+2026-12-21 | IG carousel C4 Thu Dec 24 | topic | blog partner-when-baby-is-overdue / last-weeks; workbook transfer plan | "Five minutes tonight: his Plan B check"
+2026-12-21 | IG carousel C4 | quote | Mahika 00:22:00 | "have a car nearby, have his tank full"
+2026-12-21 | IG carousel C5 Fri Dec 25 | topic | Noah; Friday post | "Ask her one question after the baby comes"
+2026-12-21 | IG carousel C5 | quote | Kristen Nagle 00:09:43 | "how present he was"
+2026-12-21 | IG carousel C6 Sat Dec 26 | topic | blog partner-self-care-long-labor | "Who feeds the husband at hour 14?"
+2026-12-21 | IG carousel C6 | quote | Mahika 00:16:20 | "if you need to nap, if you need to eat"
+2026-12-21 | IG carousel C7 Sun Dec 27 | topic | book chapters; bulk page | "Which chapter should he read first?"
+2026-12-21 | IG talking head Mon Dec 21 | hook | Noah (four kids) | "If you're due around Christmas, ask your midwife one question this week"
+2026-12-21 | IG talking head Wed Dec 23 | hook | Noah (first hospital birth) | "Dads, don't be the one holding the camera"
+2026-12-21 | IG talking head Fri Dec 25 | hook | Noah (hospital births; Amani, About page) | "After the baby comes, ask your wife one question: what do you remember most?"
+2026-12-21 | IG talking head Sun Dec 27 | hook | Noah (About page; book chapters) | "If your husband won't read a whole birth book, give him one chapter"
+2026-12-21 | IG B-roll reel Tue Dec 22 | hook | Noah; kitchen-noah-kettle-02 | "Due near Christmas? Ask the midwife this." (CHAPTER)
+2026-12-21 | IG B-roll reel Sat Dec 26 | hook | Noah; ocean-waves-calm-01 | "After the birth, ask her this." (WORKBOOK)
+2026-12-21 | IG Story Mon/Wed/Fri | topic | blog posts | Christmas plan; camera at the birth; talking about the birth afterward
+2026-12-21 | email parents Mon Dec 21 | topic | Noah (water heater story); Monday post | "What if the baby comes on Christmas?" (button: blog post)
+2026-12-21 | email birth workers Mon Dec 21 | topic | Topic Bank 8; Mahika 00:19:22; bulk page | "What's in the basket at the first visit?" (button: bulk page; P.S. workbook)
