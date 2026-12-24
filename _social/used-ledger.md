@@ -9,7 +9,7 @@ scripts and captions to the top of that file and drop anything older than three 
 
 Format: week of | channel | kind | source | distinctive phrase or topic
 
-last-batch-run: 2026-12-17
+last-batch-run: 2026-12-24
 seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs added Nov 26).
 
 ## Lines
@@ -148,3 +148,18 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-21 | IG Story Mon/Wed/Fri | topic | blog posts | Christmas plan; camera at the birth; talking about the birth afterward
 2026-12-21 | email parents Mon Dec 21 | topic | Noah (water heater story); Monday post | "What if the baby comes on Christmas?" (button: blog post)
 2026-12-21 | email birth workers Mon Dec 21 | topic | Topic Bank 8; Mahika 00:19:22; bulk page | "What's in the basket at the first visit?" (button: bulk page; P.S. workbook)
+2026-12-28 | IG carousel C1 Mon Dec 28 | topic | Noah; Monday post | "What changes for Dad when birth moves home" (hospital vs home)
+2026-12-28 | IG carousel C2 Wed Dec 30 | topic | Noah; Wednesday post | "Who's filling the pool? Name him now."
+2026-12-28 | IG carousel C2 | quote | survey, one mom | "there was about 1 inch of water in said pool"
+2026-12-28 | IG carousel C2 | quote | Melissa (survey) | "little birth fairies working in the background"
+2026-12-28 | IG carousel C3 Fri Jan 1 | topic | Noah; Friday post | "He's been at a birth. Is he ready?" (second or later baby)
+2026-12-28 | IG carousel C3 | quote | Kristen Nagle 00:10:01 | "just a bystander at the head of the bed"
+2026-12-28 | IG talking head Mon Dec 28 | hook | Noah (chair at son's birth) | "Dads, don't find a chair just because it's your house"
+2026-12-28 | IG talking head Wed Dec 30 | hook | Noah (Amani, boil water) | "Test the birth pool before you need it"
+2026-12-28 | IG talking head Fri Jan 1 | hook | Noah (second hospital birth) | "If this isn't your first baby, don't assume you've got it"
+2026-12-28 | IG B-roll reel Tue Dec 29 | hook | dare; ocean-noah-walking-02 | "do we own a tarp?"
+2026-12-28 | IG B-roll reel Thu Dec 31 | hook | impossible requirement; city-noah-stairs-02 | "talking her through it and knowing when to shut up"
+2026-12-28 | IG B-roll reel Sat Jan 2 | hook | dare; ocean-boat-calm-01 | "how long does it take to fill 150 gallons?"
+2026-12-28 | IG Story Mon/Wed/Fri | topic | blog posts | home vs hospital; who fills the pool; not your first baby
+2026-12-28 | email parents Mon Dec 28 | topic | Noah; Monday post | "Is a home birth different for the dad?" (button: blog post; P.S. forward)
+2026-12-28 | email birth workers Mon Dec 28 | topic | New Year + Topic Bank 4 | "What will you try with dads in 2027?" (button: Amazon; P.S. bulk pair)
