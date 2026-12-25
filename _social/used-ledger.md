@@ -160,7 +160,7 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-28 | IG Story Mon/Wed/Fri | topic | blog posts | home vs hospital; who fills the pool; not your first baby
 2026-12-28 | email parents Mon Dec 28 | topic | Noah; Monday post | "Is a home birth different for the dad?" (button: blog post; P.S. forward)
 2026-12-28 | email birth workers Mon Dec 28 | topic | New Year + Topic Bank 4 | "What will you try with dads in 2027?" (button: Amazon; P.S. bulk pair)
-2026-12-28 | IG B-roll reel Tue Dec 29 | hook | true moment; ocean-noah-walking-01 | "Her: I want a home birth. Me, literally: Huh?"
-2026-12-28 | IG B-roll reel Thu Dec 31 | hook | true moment; ocean-boat-calm-01 | "First birth: almost had a panic attack. Last birth: in charge of a saucepan."
-2026-12-28 | IG B-roll reel Sat Jan 2 | hook | true moment; kitchen-noahkatie-kissing-01 | "I still bring up the water I boiled"
-2026-12-28 | IG B-roll reel Sun Jan 3 | hook | true moment; kitchen-noah-kettle-01 | "never run that fast toward a stove"
+2026-12-28 | IG B-roll reel Tue Dec 29 | hook | true moment; Office-Noah-Typing-02 | "Her: I want a home birth. Me, literally: Huh?"
+2026-12-28 | IG B-roll reel Thu Dec 31 | hook | true moment; ocean-pier-rough-03 | "First birth: almost had a panic attack. Last birth: in charge of a saucepan."
+2026-12-28 | IG B-roll reel Sat Jan 2 | hook | true moment; Office-Noah-Typing-01 | "I still bring up the water I boiled"
+2026-12-28 | IG B-roll reel Sun Jan 3 | hook | true moment; city-noah-stairs-02 | "never run that fast toward a stove"

@@ -19,7 +19,7 @@ Match their voice. Each Thursday run adds its week at the top (after Noah approv
 
 - He liked one-line bubbles built from his own true moments (book and birth stories). The joke templates (dare, useless fact, shout out) felt repurposed.
 - Offer about 5 to 10 fresh lines first and render the ones he picks. He adds music and posts them by hand.
-- Render with _scripts/gbtw_broll_render.py. Vary the clips so two reels in a week don't share a shot.
+- Render with _scripts/gbtw_broll_render.py. Vary the clips so two reels in a week don't share a shot. Check and update _social/broll-clips.md.
 - Picked for week of Dec 28: Her: "I want a home birth." Me, literally: "Huh?" / First birth: almost had a panic attack. Last birth: in charge of a saucepan. Growth. / My wife delivered a human. I still bring up the water I boiled. / The midwife gave me one job and I have never run that fast toward a stove.
 
 ## The model: week of Nov 16, 2026 reels (Noah: "a lot better than" the flat Nov 30 v1)
