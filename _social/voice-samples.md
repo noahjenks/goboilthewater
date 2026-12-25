@@ -15,6 +15,13 @@ Match their voice. Each Thursday run adds its week at the top (after Noah approv
 - Talking heads (Noah, Nov 27, 2026): put an INTRO line right after the hook, about 4 seconds, varied each time ("By the way, I'm Noah. I wrote Go Boil the Water for dads at home births. If he needs this, follow along."). Tell one full story with real names, places and words, about 110 to 150 words (35 to 45 seconds). End on one concrete thing to do. The CTA names exactly what is on offer (Go Boil the Water, the Before the Room workbook, or the $15 book-and-workbook pair for practices), never a vague "copies".
 - Never pad with stock lines like "That's normal." or "Plain and simple." Say the actual thing.
 
+## B-roll reels (Noah, Dec 25, 2026)
+
+- He liked one-line bubbles built from his own true moments (book and birth stories). The joke templates (dare, useless fact, shout out) felt repurposed.
+- Offer about 5 to 10 fresh lines first and render the ones he picks. He adds music and posts them by hand.
+- Render with _scripts/gbtw_broll_render.py. Vary the clips so two reels in a week don't share a shot.
+- Picked for week of Dec 28: Her: "I want a home birth." Me, literally: "Huh?" / First birth: almost had a panic attack. Last birth: in charge of a saucepan. Growth. / My wife delivered a human. I still bring up the water I boiled. / The midwife gave me one job and I have never run that fast toward a stove.
+
 ## The model: week of Nov 16, 2026 reels (Noah: "a lot better than" the flat Nov 30 v1)
 
 This is the bar for talking heads. Note the INTRO line after the hook, the full story with real names and words, the one concrete action, and the CTA that names exactly what is offered.

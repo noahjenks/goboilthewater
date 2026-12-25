@@ -157,9 +157,10 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-28 | IG talking head Mon Dec 28 | hook | Noah (chair at son's birth) | "Dads, don't find a chair just because it's your house"
 2026-12-28 | IG talking head Wed Dec 30 | hook | Noah (Amani, boil water) | "Test the birth pool before you need it"
 2026-12-28 | IG talking head Fri Jan 1 | hook | Noah (second hospital birth) | "If this isn't your first baby, don't assume you've got it"
-2026-12-28 | IG B-roll reel Tue Dec 29 | hook | dare; ocean-noah-walking-02 | "do we own a tarp?"
-2026-12-28 | IG B-roll reel Thu Dec 31 | hook | impossible requirement; city-noah-stairs-02 | "talking her through it and knowing when to shut up"
-2026-12-28 | IG B-roll reel Sat Jan 2 | hook | dare; ocean-boat-calm-01 | "how long does it take to fill 150 gallons?"
 2026-12-28 | IG Story Mon/Wed/Fri | topic | blog posts | home vs hospital; who fills the pool; not your first baby
 2026-12-28 | email parents Mon Dec 28 | topic | Noah; Monday post | "Is a home birth different for the dad?" (button: blog post; P.S. forward)
 2026-12-28 | email birth workers Mon Dec 28 | topic | New Year + Topic Bank 4 | "What will you try with dads in 2027?" (button: Amazon; P.S. bulk pair)
+2026-12-28 | IG B-roll reel Tue Dec 29 | hook | true moment; ocean-noah-walking-01 | "Her: I want a home birth. Me, literally: Huh?"
+2026-12-28 | IG B-roll reel Thu Dec 31 | hook | true moment; ocean-boat-calm-01 | "First birth: almost had a panic attack. Last birth: in charge of a saucepan."
+2026-12-28 | IG B-roll reel Sat Jan 2 | hook | true moment; kitchen-noahkatie-kissing-01 | "I still bring up the water I boiled"
+2026-12-28 | IG B-roll reel Sun Jan 3 | hook | true moment; kitchen-noah-kettle-01 | "never run that fast toward a stove"
