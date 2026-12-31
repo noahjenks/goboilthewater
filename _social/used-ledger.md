@@ -9,7 +9,7 @@ scripts and captions to the top of that file and drop anything older than three 
 
 Format: week of | channel | kind | source | distinctive phrase or topic
 
-last-batch-run: 2026-12-24
+last-batch-run: 2026-12-31
 seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs added Nov 26).
 
 ## Lines
@@ -164,3 +164,15 @@ seeded-through: week of 2026-11-23 (Nov 23 content logs from both batch docs add
 2026-12-28 | IG B-roll reel Thu Dec 31 | hook | true moment; ocean-pier-rough-03 | "First birth: almost had a panic attack. Last birth: in charge of a saucepan."
 2026-12-28 | IG B-roll reel Sat Jan 2 | hook | true moment; Office-Noah-Typing-01 | "I still bring up the water I boiled"
 2026-12-28 | IG B-roll reel Sun Jan 3 | hook | true moment; city-noah-stairs-02 | "never run that fast toward a stove"
+2027-01-04 | IG carousel C1 Mon Jan 4 | topic | Noah; Monday post | "4 questions to ask any birth class"
+2027-01-04 | IG carousel C1 | quote | Mahika 00:19:22 | "get dads ready to be at a birth"
+2027-01-04 | IG carousel C2 Wed Jan 6 | topic | Noah; Wednesday post | "She says I can't do it. Now what?"
+2027-01-04 | IG carousel C2 | quote | Mary Beth (doula, published post) | "reminding her of who she was"
+2027-01-04 | IG carousel C3 Fri Jan 8 | topic | Noah; Friday post | "The midwife just left. Your turn, Dad."
+2027-01-04 | IG talking head Mon Jan 4 | hook | Noah (first hospital birth) | "if she signs you up for birth class, go"
+2027-01-04 | IG talking head Wed Jan 6 | hook | Noah (Cora's birth, Mary Beth) | "please don't argue with her"
+2027-01-04 | IG talking head Fri Jan 8 | hook | Noah (Amani's birth) | "when your midwife starts packing up, grab a pen"
+2027-01-04 | IG B-roll (offered Dec 31, not yet picked) | hook | Noah | chair / doula press / time to get in the tub / water heater drained / used to think terrible idea / never asked my job / wrote a whole book / helpless and clueless
+2027-01-04 | IG Story Mon/Wed/Fri | topic | blog posts | birth class; she says she can't; after the midwife leaves
+2027-01-04 | email parents Mon Jan 4 (written, not yet in GHL) | topic | Noah; Monday post | "Should he go to birth class?" (button: blog post; P.S. forward)
+2027-01-04 | email birth workers Mon Jan 4 (written, not yet in GHL) | topic | Topic Bank 7; Mahika 00:00:00, 00:00:41 | "What did a doula say after listening?" (button: Amazon review; P.S. own copy)
